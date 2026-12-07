@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primaire">#1565C0</color>
+    <color name="primaire_sombre">#003c8f</color>
+    <color name="vert">#2E7D32</color>
+    <color name="rouge">#C62828</color>
+    <color name="orange">#E65100</color>
+    <color name="fond_principal">#F5F5F5</color>
+    <color name="fond_grille">#E3F2FD</color>
+    <color name="fond_commande_titre">#E8EAF6</color>
+    <color name="fond_bas">#FAFAFA</color>
+    <color name="fond_detail_vente">#F8F9FA</color>
+    <color name="fond_onglets">#ECEFF1</color>
+    <color name="texte_normal">#212121</color>
+    <color name="texte_gris">#757575</color>
+    <color name="separateur">#E0E0E0</color>
+</resources>

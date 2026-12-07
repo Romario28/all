@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cellule de la grille produits — v7.
+    Le LinearLayout interne a l'id "fondBoutonProduit" pour permettre à
+    ProduitGrilleAdapter de changer son fond (surbrillance) sans écraser
+    le tag ViewHolder du FrameLayout parent.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="52dp">
+
+    <!-- Fond du bouton : LinearLayout avec id pour changement de fond ciblé -->
+    <LinearLayout
+        android:id="@+id/fondBoutonProduit"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:background="@drawable/fond_bouton_produit">
+
+        <!-- Nom du produit : à gauche, gras, blanc -->
+        <TextView
+            android:id="@+id/nomProduitGrille"
+            android:layout_width="373dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Produit"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Prix à droite en orange clair -->
+        <TextView
+            android:id="@+id/prixProduitGrille"
+            android:layout_width="373dp"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="0 Ar"
+            android:textColor="#FFCC80"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Badge quantité : cercle orange en haut à droite -->
+    <TextView
+        android:id="@+id/badgeQuantiteGrille"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="3dp"
+        android:text="1"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:background="@drawable/badge_quantite"
+        android:visibility="gone" />
+
+</FrameLayout>

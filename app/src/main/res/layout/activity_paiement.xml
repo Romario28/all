@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Écran de paiement — v5.
+    Icônes : done_all_40px (confirmer), remove_done_40px (annuler/retour).
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_principal"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp">
+
+        <!-- Titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PAIEMENT"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaire"
+            android:gravity="center"
+            android:paddingBottom="14dp" />
+
+        <!-- Bloc total à payer -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/primaire"
+            android:padding="18dp"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TOTAL À PAYER"
+                android:textSize="16sp"
+                android:textColor="#CCFFFFFF" />
+
+            <TextView
+                android:id="@+id/totalAPayer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 Ar"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="14dp" />
+
+        <!-- Bloc nom client optionnel -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NOM DU CLIENT (optionnel)"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_gris"
+                android:paddingBottom="8dp" />
+
+            <EditText
+                android:id="@+id/champNomClient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:background="@drawable/champ_texte"
+                android:textColor="@color/texte_normal" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="12dp" />
+
+        <!-- Bloc montant reçu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MONTANT REMIS PAR LE CLIENT"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_normal"
+                android:paddingBottom="8dp" />
+
+            <EditText
+                android:id="@+id/champMontantRecu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Entrez le montant reçu"
+                android:textSize="26sp"
+                android:inputType="numberDecimal"
+                android:padding="14dp"
+                android:background="@drawable/champ_texte"
+                android:gravity="center"
+                android:textColorHint="@color/texte_gris" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="12dp" />
+
+        <!-- Bloc monnaie à rendre -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="18dp"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MONNAIE À RENDRE"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_normal"
+                android:paddingBottom="6dp" />
+
+            <TextView
+                android:id="@+id/monnaieARendre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_normal"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="16dp" />
+
+        <!-- Boutons Annuler + Confirmer côte à côte -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Bouton Annuler (retour) avec icône remove_done -->
+            <Button
+                android:id="@+id/btnAnnulerPaiement"
+                android:layout_width="0dp"
+                android:layout_height="62dp"
+                android:layout_weight="0.9"
+                android:text=" ANNULER"
+                android:textSize="15sp"
+                android:drawableStart="@drawable/remove_done_40px"
+                android:drawablePadding="4dp"
+                android:background="@drawable/btn_gris"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="8dp" />
+
+            <!-- Bouton Valider avec icône done_all -->
+            <Button
+                android:id="@+id/btnNouvelleVente"
+                android:layout_width="0dp"
+                android:layout_height="62dp"
+                android:layout_weight="1.1"
+                android:text=" VALIDER"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:drawableStart="@drawable/done_all_40px"
+                android:drawablePadding="4dp"
+                android:background="@drawable/btn_vert"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

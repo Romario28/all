@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cellule d'un onglet — v5.
+    Le bouton ✕ est remplacé par l'icône more_vert_40px (⋮).
+    Un clic sur ⋮ ouvre un PopupMenu (renommer / fermer) dans OngletAdapter.
+    Un clic simple sur l'onglet l'active.
+    Un appui long reste disponible comme raccourci renommage.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="42dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="10dp"
+    android:paddingEnd="2dp"
+    android:layout_marginEnd="4dp"
+    android:layout_marginTop="3dp"
+    android:layout_marginBottom="3dp"
+    android:minWidth="72dp"
+    android:background="@drawable/fond_onglet_inactif">
+
+    <!-- Nom de l'onglet -->
+    <TextView
+        android:id="@+id/nomOnglet"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Client 1"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/texte_normal"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:maxWidth="110dp" />
+
+    <!-- Bouton menu contextuel ⋮ (more_vert) : renommer / fermer -->
+    <ImageButton
+        android:id="@+id/btnMenuOnglet"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:src="@drawable/more_vert_40px"
+        android:background="@android:color/transparent"
+        android:scaleType="fitCenter"
+        android:padding="3dp"
+        android:layout_marginStart="2dp"
+        android:contentDescription="Menu onglet" />
+
+</LinearLayout>

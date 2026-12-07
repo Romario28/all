@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dialogue de saisie d'un article libre (non catalogue).
+    Champs :
+      - Nom    : texte libre, optionnel ("Article divers" si vide)
+      - Prix   : numérique, obligatoire, doit être > 0
+      - Qté    : numérique, obligatoire, ≥ 1, pré-rempli à 1
+    Un message d'erreur discret (msgErreurArticleLibre) s'affiche
+    sous les champs en cas de validation échouée.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- ── Champ Nom ── -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nom de l'article (optionnel)"
+        android:textSize="14sp"
+        android:textColor="@color/texte_gris"
+        android:paddingBottom="4dp" />
+
+    <EditText
+        android:id="@+id/editNomArticleLibre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="ex: Service, Livraison, Spécial…"
+        android:textSize="17sp"
+        android:inputType="textCapSentences"
+        android:padding="10dp"
+        android:background="@drawable/champ_texte"
+        android:layout_marginBottom="14dp" />
+
+    <!-- ── Champ Prix ── -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Prix unitaire (Ar) *"
+        android:textSize="14sp"
+        android:textColor="@color/texte_gris"
+        android:paddingBottom="4dp" />
+
+    <EditText
+        android:id="@+id/editPrixArticleLibre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="ex: 1500"
+        android:textSize="20sp"
+        android:inputType="numberDecimal"
+        android:padding="10dp"
+        android:background="@drawable/champ_texte"
+        android:layout_marginBottom="14dp" />
+
+    <!-- ── Champ Quantité ── -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quantité *"
+        android:textSize="14sp"
+        android:textColor="@color/texte_gris"
+        android:paddingBottom="4dp" />
+
+    <EditText
+        android:id="@+id/editQuantiteArticleLibre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="1"
+        android:textSize="20sp"
+        android:inputType="number"
+        android:padding="10dp"
+        android:background="@drawable/champ_texte"
+        android:layout_marginBottom="10dp" />
+
+    <!-- ── Message d'erreur discret (caché par défaut) ── -->
+    <TextView
+        android:id="@+id/msgErreurArticleLibre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="13sp"
+        android:textColor="@color/rouge"
+        android:gravity="center"
+        android:padding="4dp"
+        android:visibility="gone" />
+
+</LinearLayout>

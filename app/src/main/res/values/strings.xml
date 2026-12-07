@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">All Rio</string>
+    <string name="titre_produits">Gestion des produits</string>
+    <string name="titre_paiement">Paiement</string>
+    <string name="titre_historique">Historique des ventes</string>
+</resources>

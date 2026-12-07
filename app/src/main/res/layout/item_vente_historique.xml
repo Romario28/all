@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Item d'une vente dans l'historique — v5.
+    Icônes keyboard_arrow_down / keyboard_arrow_up pour l'indicateur expand.
+    L'adaptateur met à jour android:src dynamiquement selon l'état.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/white">
+
+    <!-- Ligne principale -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp">
+
+        <!-- Colonne gauche : date + client + montants -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/venteDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/texte_gris" />
+
+            <TextView
+                android:id="@+id/venteNomClient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_normal"
+                android:paddingTop="2dp" />
+
+            <TextView
+                android:id="@+id/venteMontantRecu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="@color/texte_gris"
+                android:paddingTop="2dp" />
+
+            <TextView
+                android:id="@+id/venteMonnaie"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="@color/vert"
+                android:paddingTop="1dp" />
+        </LinearLayout>
+
+        <!-- Colonne droite : total + nb articles + icône expand -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end|center_vertical">
+
+            <TextView
+                android:id="@+id/venteTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/orange"
+                android:gravity="end" />
+
+            <TextView
+                android:id="@+id/venteNbArticles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/texte_gris"
+                android:gravity="end"
+                android:paddingTop="2dp" />
+
+            <!--
+                Icône flèche expand : ImageView dont le src est changé dynamiquement
+                par HistoriqueAdapter selon l'état fermé/ouvert.
+                - Fermé  : keyboard_arrow_down_40px_orange
+                - Ouvert : keyboard_arrow_up_40px_orange
+            -->
+            <ImageView
+                android:id="@+id/indicateurExpand"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/keyboard_arrow_down_40px_orange"
+                android:scaleType="fitCenter"
+                android:paddingTop="4dp"
+                android:gravity="end"
+                android:contentDescription="Voir le détail" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Zone de détail (cachée par défaut) -->
+    <LinearLayout
+        android:id="@+id/zoneDetailVente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/fond_detail_vente"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone" />
+
+    <!-- Séparateur -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/separateur" />
+
+</LinearLayout>

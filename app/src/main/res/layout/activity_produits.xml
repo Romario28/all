@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Écran de gestion des produits — v5.
+    Icônes : add_40px (ajouter), filter_list_40px (tri),
+             save_40px (sauvegarder dans le dialogue de modification).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fond_principal">
+
+    <!-- Formulaire d'ajout -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:padding="14dp"
+        android:elevation="4dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AJOUTER UN PRODUIT"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaire"
+            android:paddingBottom="10dp" />
+
+        <EditText
+            android:id="@+id/champNomProduit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nom du produit (ex: Coca-Cola)"
+            android:textSize="17sp"
+            android:inputType="textCapWords"
+            android:padding="10dp"
+            android:background="@drawable/champ_texte"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/champPrixProduit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Prix en Ariary (ex: 500)"
+            android:textSize="17sp"
+            android:inputType="numberDecimal"
+            android:padding="10dp"
+            android:background="@drawable/champ_texte"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Bouton Ajouter avec icône add_40px -->
+        <Button
+            android:id="@+id/btnAjouterProduit"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text=" AJOUTER CE PRODUIT"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:drawableStart="@drawable/add_40px"
+            android:drawablePadding="6dp"
+            android:background="@drawable/btn_primaire"
+            android:textColor="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Barre titre liste + bouton tri -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@android:color/white"
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:layout_marginTop="2dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="MES PRODUITS"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaire" />
+
+        <!-- Bouton tri avec icône filter_list_40px -->
+        <Button
+            android:id="@+id/btnTri"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text=" A → Z"
+            android:textSize="13sp"
+            android:drawableStart="@drawable/filter_list_40px"
+            android:drawablePadding="4dp"
+            android:background="@drawable/btn_secondaire"
+            android:textColor="@android:color/white"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp" />
+    </LinearLayout>
+
+    <!-- Message si aucun produit -->
+    <TextView
+        android:id="@+id/msgAucunProduit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aucun produit.\nAjoutez votre premier produit ci-dessus."
+        android:textSize="15sp"
+        android:textColor="@color/texte_gris"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <!-- Liste des produits -->
+    <ListView
+        android:id="@+id/listeProduits"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/separateur"
+        android:dividerHeight="1dp"
+        android:background="@android:color/white" />
+
+</LinearLayout>

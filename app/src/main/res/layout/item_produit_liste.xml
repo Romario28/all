@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ligne d'un produit dans la liste des paramètres — v5.
+    Icônes edit_40px et delete_forever_40px remplacent les emojis.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@android:color/white">
+
+    <!-- Infos produit -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/nomProduitListe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="@color/texte_normal" />
+
+        <TextView
+            android:id="@+id/prixProduitListe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="@color/primaire"
+            android:paddingTop="2dp" />
+    </LinearLayout>
+
+    <!-- Bouton Modifier avec icône edit_40px -->
+    <ImageButton
+        android:id="@+id/btnModifierProduit"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:src="@drawable/edit_40px"
+        android:background="@drawable/btn_secondaire"
+        android:scaleType="fitCenter"
+        android:padding="8dp"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="Modifier ce produit" />
+
+    <!-- Bouton Supprimer avec icône delete_forever_40px -->
+    <ImageButton
+        android:id="@+id/btnSupprimerProduit"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:src="@drawable/delete_forever_40px"
+        android:background="@drawable/btn_danger"
+        android:scaleType="fitCenter"
+        android:padding="8dp"
+        android:contentDescription="Supprimer ce produit" />
+
+</LinearLayout>

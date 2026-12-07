@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Écran historique — v5.
+    Icône delete_forever_40px pour le bouton "Tout effacer".
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fond_principal">
+
+    <!-- Barre titre + bouton tout supprimer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@android:color/white"
+        android:padding="12dp"
+        android:elevation="3dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="TOUTES LES VENTES"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaire" />
+
+        <!-- Bouton poubelle avec icône delete_forever_40px -->
+        <Button
+            android:id="@+id/btnSupprimerToutHistorique"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text=" Tout effacer"
+            android:textSize="13sp"
+            android:drawableStart="@drawable/delete_forever_40px"
+            android:drawablePadding="4dp"
+            android:background="@drawable/btn_danger"
+            android:textColor="@android:color/white"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp" />
+    </LinearLayout>
+
+    <!-- Message si historique vide -->
+    <TextView
+        android:id="@+id/msgAucuneVente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aucune vente enregistrée pour l'instant."
+        android:textSize="16sp"
+        android:textColor="@color/texte_gris"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="gone" />
+
+    <!-- Liste des ventes -->
+    <ListView
+        android:id="@+id/listeVentes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/separateur"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>

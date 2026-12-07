@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ligne de la commande en cours — v5.
+    Icône delete_40px remplace le bouton ✕ texte.
+    Structure : nom | − | quantité | + | prix unitaire | sous-total | 🗑
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:background="@android:color/white">
+
+    <!-- Nom du produit -->
+    <TextView
+        android:id="@+id/nomProduitCommande"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2.2"
+        android:textSize="14sp"
+        android:textColor="@color/texte_normal"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- Bouton − rond gris clair (grisé si quantité = 1) -->
+    <Button
+        android:id="@+id/btnMoinsQuantite"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:text="−"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="@drawable/btn_rond_gris"
+        android:textColor="@color/texte_normal"
+        android:padding="0dp"
+        android:layout_marginStart="4dp" />
+
+    <!-- Quantité éditable -->
+    <EditText
+        android:id="@+id/quantiteCommande"
+        android:layout_width="36dp"
+        android:layout_height="34dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/primaire"
+        android:inputType="number"
+        android:gravity="center"
+        android:background="@drawable/champ_texte"
+        android:padding="2dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginEnd="3dp" />
+
+    <!-- Bouton + rond gris clair -->
+    <Button
+        android:id="@+id/btnPlusQuantite"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:text="+"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="@drawable/btn_rond_gris"
+        android:textColor="@color/texte_normal"
+        android:padding="0dp"
+        android:layout_marginEnd="4dp" />
+
+    <!-- Prix unitaire -->
+    <TextView
+        android:id="@+id/prixUnitaireCommande"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.6"
+        android:textSize="12sp"
+        android:textColor="@color/texte_gris"
+        android:gravity="center" />
+
+    <!-- Sous-total -->
+    <TextView
+        android:id="@+id/sousTotalCommande"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.8"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/texte_normal"
+        android:gravity="end" />
+
+    <!-- Bouton supprimer avec icône delete_40px -->
+    <ImageButton
+        android:id="@+id/btnSupprimerLigne"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/btn_danger_petit"
+        android:contentDescription="@drawable/close_24px"
+        android:padding="0dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/close_24px" />
+
+</LinearLayout>
